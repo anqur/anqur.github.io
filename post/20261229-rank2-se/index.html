@@ -30,7 +30,7 @@
         <h1 id="rank-2-software-engineering">Rank-2 software engineering</h1>
 <h2 id="类型论已死">类型论已死</h2>
 <p>类型论的一个很大的用途是代码复用，而代码复用的问题已经被 LLM
-解决了。假设我们需要写一个 T -&gt; U -&gt; R
+解决了。假设我们需要写一个 <code>T → U → R</code>
 的函数，“传统”的代码复用手段会尝试抽象出三者的 typeclass，得到
 <code>(x: T satisfies C) → (y: U satisfies D) → (z: R satisfies E)</code>，但是，LLM
 可以轻松维护数量为 T × U × R 个的函数。</p>
@@ -71,12 +71,12 @@ review、数据可视化工具、可交互式代码阅读器等等，才是 AI
 时代人类真正需要的东西。</p>
 <p>简而言之，人类需要考虑的是在末端接住
 AI，好好想想怎么稳稳地接住它。那些还在思考人类应插足在过程之中的观点，我只听到的是他们的哀嚎。</p>
-<p>过去的软件工程是 <code>∀ h r . h -&gt; r</code>，现在是
-<code>∀ h r . (∀ a . a → h) → r</code>。</p>
+<p>过去的软件工程是 <code>∀ H R . H -&gt; R</code>，现在是
+<code>∀ H R . (∀ A . A → H) → R</code>。</p>
 <ul>
-<li><code>h</code>：human</li>
-<li><code>r</code>：results</li>
-<li><code>a</code>：AI</li>
+<li><code>H</code>：Human</li>
+<li><code>R</code>：Results</li>
+<li><code>A</code>：AI</li>
 </ul>
 
     </article>
