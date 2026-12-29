@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="initial-scale=1">
+
+    <title>Internal Blog Theory | Anqur</title>
+    <link rel="stylesheet" href="/style/post.css">
+    <link rel="stylesheet" href="/style/highlight.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.18/dist/katex.min.css"
+          integrity="sha384-veTAhWILPOotXm+kbR5uY7dRamYLJf58I7P+hJhjeuc7hsMAkJHTsPahAl0hBST0" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.18/dist/katex.min.js"
+            integrity="sha384-v6mkHYHfY/4BWq54f7lQAdtIsoZZIByznQ3ZqN38OL4KCsrxo31SLlPiak7cj/Mg"
+            crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.18/dist/contrib/auto-render.min.js"
+            integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"
+            onload="renderMathInElement(document.body);"></script>
+</head>
+
+<body>
+<header>
+    <h1><a href="/">Internal Blog Theory</a></h1>
+</header>
+
+<main>
+    <article>
+        <h1 id="rank-2-software-engineering">Rank-2 software engineering</h1>
+<h2 id="类型论已死">类型论已死</h2>
+<p>类型论的一个很大的用途是代码复用，而代码复用的问题已经被 LLM
+解决了。假设我们需要写一个 T -&gt; U -&gt; R
+的函数，“传统”的代码复用手段会尝试抽象出三者的 typeclass，得到
+<code>(x: T satisfies C) → (y: U satisfies D) → (z: R satisfies E)</code>，但是，LLM
+可以轻松维护数量为 T × U × R 个的函数。</p>
+<p>你会反驳，那这样数量庞大的函数要怎么维护一个帮助文档？用户又怎么能快速找到对应的函数呢？</p>
+<p>然而对于文档而言，类似 MATLAB®
+这种毫无严格定义的文档格式，用户也能看得懂怎么用。至于用户要怎么找到对应的函数，人类不用找，LLM
+自己找得到。</p>
+<p>所以，代码复用问题已经被解决了。</p>
+<h2 id="dsl-已死">DSL 已死</h2>
+<p>那做一个面向 LLM 的语言，有前途吗？所谓的 AI native
+有希望吗？并没有。</p>
+<p>为什么所有的 agent harness 都还在用着 Bash、sed
+等工具呢？为命令执行、文本编辑，甚至像 ast-grep 直接操作
+AST，所有类似的操作都做成 ad hoc 的 tool use 或者特种的 agent harness
+乃至编译器不好吗？可以是可以，但没有为其专门进行训练，最终的结果就是它们会比使用
+Bash 等方式更耗费
+token（不信？自己试试）。为什么要花更大的价钱训练这样的模型？</p>
+<p>更直接地说，为什么 Lean 4
+已经承载大部分数学知识的情况下，还要傻乎乎地迁移到 Rocq Prover、Agda
+甚至是你那声称下一代的破语言去？</p>
+<p>所以，更好的 AI tooling 是伪命题，LLM 早已不存在效率低下的问题。</p>
+<h2 id="动态语言已死">动态语言已死</h2>
+<p>那既然大家都在关注编译型语言，那我们去关注更高性能的动态语言及其运行时不就行了？也没用。</p>
+<p>动态语言声称的那些特性，比如
+REPL、调试器（可以打断点并凭空新增变量等）等，LLM
+并不需要这些东西就能完成学习和调试。而至于 JIT 编译、GC
+等，在假设程序能在一定时间停止的情况下，LLM 更能很好地针对各种 workload
+作出优化。</p>
+<p>已经不需要和人类交互了，还需要动态语言做什么？</p>
+<h2 id="人类被借过了呗">人类被借过了呗</h2>
+<p>照我这么说，人类就是彻底被借过了呗？是也不是，LLM
+最终是为人服务的。所以类似 UAT（user acceptance
+testing），我们真正需要的东西是 HAT（human acceptance tooling）。当 LLM
+给我们交付了一套
+artifact，我们该怎么正确地验收这一份东西，才是未来发展的关键。所以我认为，fuzzy
+testing、端到端的形式化验证工具、code
+review、数据可视化工具、可交互式代码阅读器等等，才是 AI
+时代人类真正需要的东西。</p>
+<p>简而言之，人类需要考虑的是在末端接住
+AI，好好想想怎么稳稳地接住它。那些还在思考人类应插足在过程之中的观点，我只听到的是他们的哀嚎。</p>
+<p>过去的软件工程是 <code>∀ h r . h -&gt; r</code>，现在是
+<code>∀ h r . (∀ a . a → h) → r</code>。</p>
+<ul>
+<li><code>h</code>：human</li>
+<li><code>r</code>：results</li>
+<li><code>a</code>：AI</li>
+</ul>
+
+    </article>
+</main>
+
+<footer>
+    <p>
+        All posts follow the <code>cc-by-4.0</code> license. See <a href="//github.com/anqur/anqur.github.io/issues">issues</a>?
+    </p>
+</footer>
+</body>
+
+</html>

@@ -15,6 +15,7 @@ My [CV (Chinese)].
 
 I write about 💡Ideas, 🏃Cheatsheets, and 🚮Notes.
 
+* 2026-12-29 💡 [Rank-2 software engineering](/post/20261229-rank2-se)
 * 2025-03-15 💡 [Monad is trash](/post/20250315-monad-is-trash)
 * 2025-03-05 🚮 [C as an IR](/post/20250305-c-as-an-ir)
 * 2025-03-04 🚮 [Early Return in Functional Programming](/post/20250304-fp-early-return)
